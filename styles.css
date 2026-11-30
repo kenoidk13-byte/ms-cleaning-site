@@ -1,0 +1,387 @@
+@font-face {
+  font-family: "Unbounded";
+  src: url("assets/fonts/unbounded-cyrillic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("assets/fonts/unbounded-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("assets/fonts/manrope-cyrillic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #f2f6fa;
+}
+
+body {
+  font-family: "Manrope", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.canvas {
+  position: relative;
+  width: 1920px;
+  height: 3515px;
+  background: #f2f6fa;
+  transform-origin: 0 0;
+}
+
+.abs {
+  position: absolute;
+}
+
+/* Typography */
+.t-top {
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 155%;
+  color: #7c97b1;
+}
+.t-nav {
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 155%;
+  color: #24527d;
+}
+.t-phone {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 155%;
+  color: #4cc3d9;
+}
+.t-header-button {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 150%;
+  color: #ffffff;
+}
+.t-hero-title {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 75px;
+  line-height: 102%;
+  color: #24527d;
+}
+.t-hero-lead {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 155%;
+  color: #24527d;
+}
+.t-primary-button {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 150%;
+  color: #ffffff;
+}
+.t-benefit {
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 120%;
+  color: #507597;
+}
+.t-section-title {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 105%;
+  color: #24527d;
+}
+.t-service-title {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 105%;
+  color: #24527d;
+}
+.t-service-desc {
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 135%;
+  color: #7c97b1;
+}
+.t-about-heading {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 120%;
+  color: #24527d;
+}
+.t-about-body {
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 135%;
+  color: #507597;
+}
+.t-about-body p {
+  margin: 0;
+}
+.t-about-body p + p {
+  margin-top: 25px;
+}
+.t-about-since {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 105%;
+  color: #4cc3d9;
+}
+.t-person-name {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 105%;
+  color: #24527d;
+}
+.t-person-role {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 105%;
+  color: #bfcad6;
+}
+.t-stat {
+  font-family: "Unbounded", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 105%;
+  color: #24527d;
+}
+.t-stat-caption {
+  font-family: "Manrope", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 120%;
+  color: #507597;
+}
+
+/* Labels that are single-line in Figma must not reflow on other browsers */
+.t-top,
+.t-nav,
+.t-phone,
+.t-header-button,
+.t-primary-button,
+.t-section-title,
+.t-about-heading,
+.t-about-since,
+.t-person-name,
+.t-person-role,
+.t-stat {
+  white-space: nowrap;
+}
+
+/* Header */
+.top-email { left: 200px; top: 22px; width: 208px; height: 20px; }
+.top-hours { left: 841px; top: 22px; width: 242px; height: 20px; }
+.top-social { left: 1580px; top: 22.5px; width: 103px; height: 20px; }
+.icon-vk { left: 1688px; top: 20px; width: 25px; height: 25px; }
+.header-bar { left: 160px; top: 65px; width: 1600px; height: 115px; background: #ffffff; border-radius: 30px; }
+.logo { left: 200px; top: 96px; width: 130px; height: 53px; }
+.nav-item { top: 111px; height: 23px; }
+.nav-1 { left: 387px; width: 51px; }
+.nav-2 { left: 468px; width: 88px; }
+.nav-3 { left: 586px; width: 66px; }
+.nav-4 { left: 682px; width: 74px; }
+.nav-5 { left: 786px; width: 127px; }
+.nav-6 { left: 943px; width: 58px; }
+.nav-7 { left: 1031px; width: 72px; }
+.phone { left: 1160px; top: 108.5px; width: 183px; height: 28px; }
+.header-button { left: 1363px; top: 99px; width: 200px; height: 47px; background: #6ba7d3; border-radius: 100px; }
+.header-button-text { left: 20px; top: 12px; width: 160px; height: 23px; }
+.icon-telegram { left: 1620px; top: 100px; width: 45px; height: 45px; }
+.icon-max { left: 1675px; top: 100px; width: 45px; height: 45px; }
+
+/* Hero */
+.hero-photo { left: 160px; top: 200px; width: 1600px; height: 736px; border-radius: 30px; }
+.hero-title { left: 270px; top: 275px; width: 1010px; height: 232px; }
+.hero-lead { left: 270px; top: 532px; width: 679px; height: 58px; }
+.primary-button { left: 270px; top: 630px; width: 331px; height: 58px; background: #4cc3d9; border-radius: 100px; }
+.primary-button-text { left: 36px; top: 15.5px; width: 259px; height: 27px; }
+.hero-grime {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1000px;
+  z-index: 5;
+  cursor: crosshair;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.banner-grime {
+  left: 160px;
+  top: 200px;
+  width: 1600px;
+  height: 736px;
+  border-radius: 30px;
+  pointer-events: none;
+}
+.hero-foam {
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1000px;
+  z-index: 6;
+  pointer-events: none;
+}
+.dust-brush {
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(36, 82, 125, 0.18), inset 0 0 22px rgba(255, 255, 255, 0.18);
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-grime:hover ~ .dust-brush.is-active { opacity: 1; }
+}
+
+/* Benefits */
+.benefit-card { top: 774px; width: 330px; height: 102px; background: #ffffff; border-radius: 30px; }
+.benefit-1 { left: 270px; }
+.benefit-2 { left: 620px; }
+.benefit-3 { left: 970px; }
+.benefit-4 { left: 1320px; }
+.benefit-icon { top: 807px; width: 35px; height: 35px; }
+.benefit-icon-1 { left: 295px; }
+.benefit-icon-2 { left: 645px; }
+.benefit-icon-3 { left: 995px; }
+.benefit-icon-4 { left: 1345px; }
+.benefit-text { top: 808.5px; width: 230px; height: 32px; }
+.benefit-text-1 { left: 340px; }
+.benefit-text-2 { left: 690px; }
+.benefit-text-3 { left: 1040px; }
+.benefit-text-4 { left: 1390px; }
+
+/* Services */
+.services-title { left: 260px; top: 1036px; width: 1016px; height: 177px; }
+.service-card { overflow: hidden; background: #ffffff; border-radius: 30px; }
+.card-office { left: 260px; top: 1273px; width: 364px; height: 280px; }
+.card-business { left: 644px; top: 1273px; width: 364px; height: 280px; }
+.card-medical { left: 1028px; top: 1273px; width: 632px; height: 280px; }
+.card-industrial { left: 260px; top: 1573px; width: 364px; height: 280px; }
+.card-windows { left: 644px; top: 1573px; width: 632px; height: 280px; }
+.card-fitness { left: 1296px; top: 1573px; width: 364px; height: 280px; }
+.card-stone { left: 260px; top: 1873px; width: 690px; height: 280px; }
+.card-general { left: 970px; top: 1873px; width: 690px; height: 280px; }
+.service-title { left: 30px; top: 40px; width: 304px; height: 52px; }
+.card-office .service-title { height: 26px; }
+.service-desc { left: 30px; top: 117px; width: 304px; height: 60px; }
+.card-office .service-desc { top: 91px; height: 40px; }
+.card-business .service-desc { height: 40px; }
+.card-medical .service-desc { width: 572px; height: 40px; }
+.card-industrial .service-desc { height: 40px; }
+.card-windows .service-desc { width: 572px; }
+.card-fitness .service-desc { top: 143px; }
+.card-stone .service-desc { width: 639px; }
+.card-general .service-title { width: 570px; }
+.card-general .service-desc { width: 572px; }
+.service-arrow { width: 54px; height: 54px; }
+.card-office .service-arrow,
+.card-business .service-arrow,
+.card-industrial .service-arrow,
+.card-fitness .service-arrow { left: 285px; top: 201px; }
+.card-medical .service-arrow,
+.card-windows .service-arrow { left: 553px; top: 201px; }
+.card-stone .service-arrow { left: 611px; top: 200px; }
+.card-general .service-arrow { left: 611px; top: 201px; }
+
+/* Hover state of the "Окна, витрины..." card */
+.hover-layer {
+  left: 0;
+  top: 0;
+  width: 632px;
+  height: 280px;
+  background: #24527d;
+  border-radius: 30px;
+  opacity: 1;
+  pointer-events: none;
+}
+.has-hover:hover .hover-layer { opacity: 1; }
+.hover-photo { left: 0; top: 0; width: 632px; height: 280px; mix-blend-mode: multiply; opacity: 0.3; }
+.hover-title { left: 30px; top: 40px; width: 304px; height: 52px; color: #ffffff; }
+.hover-desc { left: 30px; top: 117px; width: 572px; height: 60px; color: #f2f6fa; }
+.hover-arrow { left: 553px; top: 201px; width: 54px; height: 54px; }
+.hover-pointer { left: 480px; top: 234px; width: 23px; height: 26px; }
+
+/* About */
+.about-panel {
+  left: 160px;
+  top: 2253px;
+  width: 1600px;
+  height: 1107px;
+  background: #ffffff;
+  border-radius: 30px;
+  overflow: hidden;
+}
+.about-title { left: 100px; top: 80px; width: 416px; height: 59px; }
+.about-left { left: 100px; top: 179px; width: 840px; height: 690px; background: #f2f6fa; border-radius: 30px; }
+.about-photo { left: 940px; top: 179px; width: 560px; height: 690px; border-radius: 30px; }
+.about-heading { left: 160px; top: 249px; width: 720px; height: 114px; }
+.about-body { left: 160px; top: 393px; width: 720px; height: 266px; }
+.about-badge { left: 165px; top: 704px; width: 50px; height: 50px; }
+.about-since { left: 240px; top: 717.5px; width: 371px; height: 23px; }
+.name-plate { left: 1000px; top: 740px; width: 440px; height: 104px; background: #ffffff; border-radius: 30px; }
+.person-name { left: 70px; top: 25px; width: 286px; height: 27px; }
+.person-role { left: 70px; top: 60px; width: 286px; height: 19px; }
+.stat { top: 929px; width: 254px; height: 48px; }
+.stat-1 { left: 160px; }
+.stat-2 { left: 502px; }
+.stat-3 { left: 844px; }
+.stat-4 { left: 1186px; }
+.stat-caption { top: 987px; height: 40px; }
+.stat-caption-1 { left: 160px; width: 253px; }
+.stat-caption-2 { left: 502px; width: 254px; }
+.stat-caption-3 { left: 844px; width: 254px; }
+.stat-caption-4 { left: 1186px; width: 253px; }
